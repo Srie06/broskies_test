@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Profile Redirect Logic</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .nav-link {
+            display: inline-block;
+            background: #007bff;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin: 10px 10px 10px 0;
+        }
+        .nav-link:hover {
+            background: #0056b3;
+        }
+        .nav-link.success {
+            background: #28a745;
+        }
+        .nav-link.success:hover {
+            background: #218838;
+        }
+        .flow-step {
+            background: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #007bff;
+            margin: 10px 0;
+        }
+        .flow-step.complete {
+            border-left-color: #28a745;
+            background: #d4edda;
+        }
+        .flow-step.edit {
+            border-left-color: #ffc107;
+            background: #fff3cd;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-section">
+        <h1>🔄 Profile Redirect Logic Test</h1>
+        <p>Test the redirect behavior after profile form submission.</p>
+        
+        <h2>📋 Implementation Details:</h2>
+        <div class="flow-step">
+            <strong>Initial Profile Completion:</strong>
+            <ul>
+                <li>User fills profile for the first time (isEditMode = false)</li>
+                <li>After successful save: Shows "Saved! Redirecting..." for 1.5 seconds</li>
+                <li>Then redirects to /dashboard/ranks to show newly unlocked rankings</li>
+            </ul>
+        </div>
+        
+        <div class="flow-step edit">
+            <strong>Profile Editing:</strong>
+            <ul>
+                <li>User edits existing complete profile (isEditMode = true)</li>
+                <li>After successful save: Shows "Updated!" for 1.5 seconds</li>
+                <li>Stays on profile page (no redirect)</li>
+            </ul>
+        </div>
+        
+        <h2>🧪 Current Test Scenario:</h2>
+        <div id="currentStatus" class="flow-step">
+            <p>Loading current profile status...</p>
+        </div>
+        
+        <h2>🚀 Test the Flow:</h2>
+        <a href="/dashboard/profile" class="nav-link">Go to Profile Form</a>
+        <a href="/dashboard/ranks" class="nav-link">Go to Rankings</a>
+        <a href="/dashboard/overview" class="nav-link">Dashboard Overview</a>
+        
+        <h2>📝 Expected Behavior:</h2>
+        <div class="flow-step complete">
+            <strong>For raseen2305 (Complete Profile):</strong>
+            <ol>
+                <li>Profile page shows "Edit Your Profile" title</li>
+                <li>Form is pre-filled with existing data</li>
+                <li>Submit button shows "Update Profile"</li>
+                <li>After save: Shows "Updated!" and stays on profile page</li>
+                <li>Rankings page shows full rankings (no completion prompt)</li>
+            </ol>
+        </div>
+        
+        <div class="flow-step">
+            <strong>For New/Incomplete User:</strong>
+            <ol>
+                <li>Profile page shows "Complete Your Profile" title</li>
+                <li>Form is empty or partially filled</li>
+                <li>Submit button shows "Save Profile"</li>
+                <li>After save: Shows "Saved! Redirecting..." then redirects to rankings</li>
+                <li>Rankings page shows full rankings (newly unlocked)</li>
+            </ol>
+        </div>
+        
+        <h2>🔧 Technical Details:</h2>
+        <pre style="background: #f8f9fa; padding: 15px; border-radius: 4px; overflow-x: auto;">
+// Redirect Logic in handleSubmit:
+const wasInitialCompletion = !isEditMode;
+
+setTimeout(() => {
+  if (wasInitialCompletion) {
+    // Redirect to rankings for initial completion
+    navigate('/dashboard/ranks');
+  } else {
+    // Stay on profile page for edits
+    setIsSaved(false);
+  }
+}, 1500);
+        </pre>
+        
+        <h2>✅ Benefits:</h2>
+        <ul>
+            <li><strong>Better UX:</strong> New users immediately see their unlocked rankings</li>
+            <li><strong>Clear Flow:</strong> Completion → Rankings, Edit → Stay</li>
+            <li><strong>No Confusion:</strong> Users understand what happens next</li>
+            <li><strong>Engagement:</strong> Direct path to the main feature (rankings)</li>
+        </ul>
+    </div>
+
+    <script>
+        async function checkCurrentStatus() {
+            const statusDiv = document.getElementById('currentStatus');
+            
+            try {
+                const response = await fetch('http://localhost:8000/api/v3/database/profile/raseen2305');
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    const profile = data.profile;
+                    
+                    const isComplete = profile.full_name && 
+                                     profile.university && 
+                                     profile.district && 
+                                     profile.bio && 
+                                     profile.company;
+                    
+                    statusDiv.className = isComplete ? 'flow-step edit' : 'flow-step';
+                    statusDiv.innerHTML = `
+                        <strong>Current Status for raseen2305:</strong>
+                        <ul>
+                            <li>Profile Complete: ${isComplete ? '✅ Yes' : '❌ No'}</li>
+                            <li>Mode: ${isComplete ? 'Edit Mode' : 'Complete Mode'}</li>
+                            <li>Redirect After Save: ${isComplete ? '❌ No (stays on profile)' : '✅ Yes (goes to rankings)'}</li>
+                            <li>Button Text: ${isComplete ? 'Update Profile' : 'Save Profile'}</li>
+                            <li>Success Message: ${isComplete ? 'Updated!' : 'Saved! Redirecting...'}</li>
+                        </ul>
+                        <p><strong>Full Name:</strong> ${profile.full_name || 'Missing'}</p>
+                        <p><strong>University:</strong> ${profile.university || 'Missing'}</p>
+                        <p><strong>District:</strong> ${profile.district || 'Missing'}</p>
+                        <p><strong>State:</strong> ${profile.bio || 'Missing'}</p>
+                        <p><strong>Country:</strong> ${profile.company || 'Missing'}</p>
+                    `;
+                } else {
+                    statusDiv.innerHTML = '<p>❌ Could not load profile status</p>';
+                }
+            } catch (error) {
+                statusDiv.innerHTML = `<p>❌ Error: ${error.message}</p>`;
+            }
+        }
+        
+        // Load status on page load
+        checkCurrentStatus();
+        
+        // Set test user
+        localStorage.setItem('github_username', 'raseen2305');
+        console.log('Test user set: raseen2305');
+    </script>
+</body>
+</html>

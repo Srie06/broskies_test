@@ -1,0 +1,75 @@
+
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmqctl", "status"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  repository-validator:
+    build: .
+    depends_on:
+      - redis
+      - rabbitmq
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - RABBITMQ_URL=pyamqp://guest:guest@rabbitmq:5672//
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
+    volumes:
+      - ./backend:/app
+    command: python -m celery worker -A V2_scoring_test.celery_app --loglevel=info
+
+  celery-beat:
+    build: .
+    depends_on:
+      - redis
+      - rabbitmq
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - RABBITMQ_URL=pyamqp://guest:guest@rabbitmq:5672//
+    volumes:
+      - ./backend:/app
+    command: python -m celery beat -A V2_scoring_test.celery_app --loglevel=info
+
+  flower:
+    build: .
+    depends_on:
+      - redis
+      - rabbitmq
+    ports:
+      - "5555:5555"
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - RABBITMQ_URL=pyamqp://guest:guest@rabbitmq:5672//
+    volumes:
+      - ./backend:/app
+    command: python -m celery flower -A V2_scoring_test.celery_app --port=5555
+
+volumes:
+  redis_data:
+  rabbitmq_data:

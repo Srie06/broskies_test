@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Profile Completion Logic</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .result {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 10px;
+            white-space: pre-wrap;
+            font-family: monospace;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        .nav-link {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin: 10px 10px 10px 0;
+        }
+        .nav-link:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-section">
+        <h1>🧪 Profile Completion Logic Test</h1>
+        <p>Test the conditional logic for profile completion and UI changes.</p>
+        
+        <h2>Current Implementation:</h2>
+        <div class="result info">
+✅ Rankings Page: Shows rankings if profile complete, otherwise shows "Complete Profile" button
+✅ Sidebar: Shows "Edit Profile" if complete, otherwise shows "Profile"  
+✅ Profile Page: Shows "Edit Your Profile" if complete, otherwise shows "Complete Your Profile"
+✅ Submit Button: Shows "Update Profile" if editing, otherwise shows "Save Profile"
+        </div>
+        
+        <h2>Test Profile Completion Status:</h2>
+        <button onclick="testProfileCompletion()">Check Profile Status</button>
+        <div id="profileResult" class="result" style="display: none;"></div>
+        
+        <h2>Test UI Components:</h2>
+        <a href="/dashboard/ranks" class="nav-link">Test Rankings Page</a>
+        <a href="/dashboard/profile" class="nav-link">Test Profile Page</a>
+        <a href="/dashboard/overview" class="nav-link">Test Sidebar</a>
+        
+        <h2>Expected Behavior for raseen2305:</h2>
+        <div class="result success">
+Since raseen2305 has a complete profile:
+• Rankings page should show full rankings (not completion prompt)
+• Sidebar should show "Edit Profile" 
+• Profile page should show "Edit Your Profile" title
+• Submit button should show "Update Profile"
+        </div>
+        
+        <h2>Test Incomplete Profile:</h2>
+        <p>To test incomplete profile behavior, you can:</p>
+        <ol>
+            <li>Clear some required fields from the database</li>
+            <li>Or test with a different user who hasn't completed their profile</li>
+        </ol>
+        <button onclick="simulateIncompleteProfile()">Simulate Incomplete Profile</button>
+        <div id="incompleteResult" class="result" style="display: none;"></div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:8000';
+        
+        async function testProfileCompletion() {
+            const resultDiv = document.getElementById('profileResult');
+            resultDiv.style.display = 'block';
+            resultDiv.textContent = 'Testing profile completion...';
+            resultDiv.className = 'result';
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/v3/database/profile/raseen2305`);
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    const profile = data.profile;
+                    
+                    // Check completion logic (same as frontend)
+                    const isComplete = profile.full_name && 
+                                     profile.university && 
+                                     profile.district && 
+                                     profile.bio && 
+                                     profile.company;
+                    
+                    const result = `✅ PROFILE STATUS CHECK:
+Status: ${response.status}
+Profile Completed (DB): ${profile.profile_completed}
+Profile Completed (Logic): ${isComplete}
+
+REQUIRED FIELDS:
+• Full Name: ${profile.full_name || 'MISSING'}
+• University: ${profile.university || 'MISSING'}
+• District: ${profile.district || 'MISSING'}
+• State (bio): ${profile.bio || 'MISSING'}
+• Country (company): ${profile.company || 'MISSING'}
+
+UI BEHAVIOR:
+• Rankings: ${isComplete ? 'Show Rankings' : 'Show Complete Profile Button'}
+• Sidebar: ${isComplete ? 'Edit Profile' : 'Profile'}
+• Profile Page: ${isComplete ? 'Edit Mode' : 'Complete Mode'}`;
+                    
+                    resultDiv.textContent = result;
+                    resultDiv.className = isComplete ? 'result success' : 'result error';
+                } else {
+                    resultDiv.textContent = `❌ FAILED!\nStatus: ${response.status}\nError: ${await response.text()}`;
+                    resultDiv.className = 'result error';
+                }
+            } catch (error) {
+                resultDiv.textContent = `❌ ERROR!\n${error.message}`;
+                resultDiv.className = 'result error';
+            }
+        }
+        
+        async function simulateIncompleteProfile() {
+            const resultDiv = document.getElementById('incompleteResult');
+            resultDiv.style.display = 'block';
+            resultDiv.textContent = 'This would require backend changes to test incomplete profiles...';
+            resultDiv.className = 'result info';
+            
+            // For demo purposes, show what would happen
+            setTimeout(() => {
+                resultDiv.textContent = `📝 INCOMPLETE PROFILE SIMULATION:
+
+If a user had missing required fields:
+• Rankings Page: Would show "Complete Your Profile First" with button
+• Sidebar: Would show "Profile" (not "Edit Profile")
+• Profile Page: Would show "Complete Your Profile" title
+• Submit Button: Would show "Save Profile" (not "Update Profile")
+
+To test this properly:
+1. Create a new user with incomplete profile
+2. Or temporarily clear required fields from database
+3. Then test the UI components`;
+                resultDiv.className = 'result info';
+            }, 1000);
+        }
+        
+        // Set test user
+        localStorage.setItem('github_username', 'raseen2305');
+        console.log('Test user set: raseen2305');
+    </script>
+</body>
+</html>

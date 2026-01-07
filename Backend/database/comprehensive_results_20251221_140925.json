@@ -1,0 +1,26 @@
+{
+  "test_suite": "comprehensive_all_functionality",
+  "start_time": "2025-12-21T14:09:25.422878",
+  "end_time": "2025-12-21T14:09:25.422878",
+  "total_duration": 1.779080867767334,
+  "individual_results": {
+    "database_connection": false,
+    "user_crud_operations": false,
+    "jsonb_data_integrity": false,
+    "ranking_system": false,
+    "recruiter_search": true,
+    "performance_monitoring": true,
+    "connection_pool_monitoring": false,
+    "database_maintenance": false,
+    "redis_caching": true,
+    "api_routes_integration": true,
+    "concurrent_operations": false
+  },
+  "summary": {
+    "total_tests": 11,
+    "passed_tests": 4,
+    "failed_tests": 7,
+    "success_rate": 0.36363636363636365,
+    "all_passed": false
+  }
+}

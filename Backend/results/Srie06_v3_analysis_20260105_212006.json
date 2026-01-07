@@ -1,0 +1,649 @@
+{
+  "username": "Srie06",
+  "successful_analyses": [
+    {
+      "success": true,
+      "repository": "Srie06/HandcraftedHub",
+      "overall_score": 60.1,
+      "quality_score": 71.5,
+      "activity_score": 40,
+      "authenticity_score": 70,
+      "v2_analysis": {
+        "complexity_analysis": {
+          "overall_score": 71.51855309905115,
+          "files_analyzed": 12,
+          "file_scores": [
+            38.07692307692308,
+            35.45454545454545,
+            78.43971631205673,
+            89.86301369863014,
+            85.0,
+            86.06280193236715,
+            82.59615384615384,
+            75.41193181818181,
+            85.0,
+            73.79781420765028,
+            77.89473684210526,
+            50.625
+          ],
+          "detailed_analyses": [
+            {
+              "success": true,
+              "filename": "root/jest.config.js",
+              "language": "javascript",
+              "cyclomatic_complexity": 1,
+              "function_count": 0,
+              "class_count": 0,
+              "branching_factor": 0,
+              "loop_count": 0,
+              "import_count": 0,
+              "total_lines": 26,
+              "repetitive_patterns": 0.07692307692307687,
+              "complexity_per_function": 1.0
+            },
+            {
+              "success": true,
+              "filename": "root/tailwind.config.ts",
+              "language": "typescript",
+              "cyclomatic_complexity": 1,
+              "function_count": 0,
+              "class_count": 0,
+              "branching_factor": 0,
+              "loop_count": 0,
+              "import_count": 2,
+              "total_lines": 88,
+              "repetitive_patterns": 0.18181818181818177,
+              "complexity_per_function": 1.0
+            },
+            {
+              "success": true,
+              "filename": "lib/cloudinary.ts",
+              "language": "typescript",
+              "cyclomatic_complexity": 21,
+              "function_count": 5,
+              "class_count": 0,
+              "branching_factor": 7,
+              "loop_count": 0,
+              "import_count": 0,
+              "total_lines": 141,
+              "repetitive_patterns": 0.26241134751773054,
+              "complexity_per_function": 4.2
+            },
+            {
+              "success": true,
+              "filename": "lib/error-logger.ts",
+              "language": "typescript",
+              "cyclomatic_complexity": 23,
+              "function_count": 5,
+              "class_count": 1,
+              "branching_factor": 15,
+              "loop_count": 1,
+              "import_count": 0,
+              "total_lines": 146,
+              "repetitive_patterns": 0.20547945205479456,
+              "complexity_per_function": 4.6
+            },
+            {
+              "success": true,
+              "filename": "lib/utils.ts",
+              "language": "typescript",
+              "cyclomatic_complexity": 2,
+              "function_count": 1,
+              "class_count": 0,
+              "branching_factor": 0,
+              "loop_count": 0,
+              "import_count": 2,
+              "total_lines": 5,
+              "repetitive_patterns": 0.0,
+              "complexity_per_function": 2.0
+            },
+            {
+              "success": true,
+              "filename": "lib/validation.ts",
+              "language": "typescript",
+              "cyclomatic_complexity": 32,
+              "function_count": 13,
+              "class_count": 2,
+              "branching_factor": 18,
+              "loop_count": 0,
+              "import_count": 0,
+              "total_lines": 207,
+              "repetitive_patterns": 0.35748792270531404,
+              "complexity_per_function": 2.4615384615384617
+            },
+            {
+              "success": true,
+              "filename": "app/layout.tsx",
+              "language": "typescript",
+              "cyclomatic_complexity": 2,
+              "function_count": 1,
+              "class_count": 0,
+              "branching_factor": 0,
+              "loop_count": 0,
+              "import_count": 8,
+              "total_lines": 52,
+              "repetitive_patterns": 0.09615384615384615,
+              "complexity_per_function": 2.0
+            },
+            {
+              "success": true,
+              "filename": "app/page.tsx",
+              "language": "typescript",
+              "cyclomatic_complexity": 7,
+              "function_count": 2,
+              "class_count": 0,
+              "branching_factor": 4,
+              "loop_count": 0,
+              "import_count": 6,
+              "total_lines": 352,
+              "repetitive_patterns": 0.3835227272727273,
+              "complexity_per_function": 3.5
+            },
+            {
+              "success": true,
+              "filename": "app/providers.tsx",
+              "language": "typescript",
+              "cyclomatic_complexity": 2,
+              "function_count": 1,
+              "class_count": 0,
+              "branching_factor": 0,
+              "loop_count": 0,
+              "import_count": 4,
+              "total_lines": 20,
+              "repetitive_patterns": 0.0,
+              "complexity_per_function": 2.0
+            },
+            {
+              "success": true,
+              "filename": "scripts/add-sample-orders.js",
+              "language": "javascript",
+              "cyclomatic_complexity": 6,
+              "function_count": 1,
+              "class_count": 0,
+              "branching_factor": 0,
+              "loop_count": 2,
+              "import_count": 2,
+              "total_lines": 183,
+              "repetitive_patterns": 0.4480874316939891,
+              "complexity_per_function": 6.0
+            },
+            {
+              "success": true,
+              "filename": "scripts/test-ai-services.ts",
+              "language": "typescript",
+              "cyclomatic_complexity": 16,
+              "function_count": 4,
+              "class_count": 0,
+              "branching_factor": 4,
+              "loop_count": 2,
+              "import_count": 2,
+              "total_lines": 95,
+              "repetitive_patterns": 0.28421052631578947,
+              "complexity_per_function": 4.0
+            },
+            {
+              "success": true,
+              "filename": "scripts/validate-rules.js",
+              "language": "javascript",
+              "cyclomatic_complexity": 14,
+              "function_count": 0,
+              "class_count": 0,
+              "branching_factor": 13,
+              "loop_count": 0,
+              "import_count": 2,
+              "total_lines": 104,
+              "repetitive_patterns": 0.375,
+              "complexity_per_function": 14.0
+            }
+          ],
+          "analysis": "Analyzed 12 files successfully"
+        },
+        "timing_analysis": {
+          "regularity_score": 0.0,
+          "commit_count": 2,
+          "analysis": "Insufficient commits for timing analysis"
+        },
+        "files_discovered": 12
+      },
+      "basic_info": {
+        "stars": 0,
+        "forks": 0,
+        "language": "TypeScript",
+        "description": "A marketplace for handcrafted items connecting artisan sellers with buyers"
+      },
+      "repo_metadata": {
+        "full_name": "Srie06/HandcraftedHub",
+        "name": "HandcraftedHub",
+        "stars": 0,
+        "forks": 0,
+        "language": "TypeScript",
+        "size": 422,
+        "updated_at": "2025-12-13T10:06:20Z",
+        "created_at": "2025-11-26T07:36:51Z",
+        "archived": false,
+        "fork": false,
+        "description": "A marketplace for handcrafted items connecting artisan sellers with buyers",
+        "topics": []
+      }
+    },
+    {
+      "success": true,
+      "repository": "Srie06/hybrid-deepfake-detection",
+      "overall_score": 63.9,
+      "quality_score": 63.0,
+      "activity_score": 50,
+      "authenticity_score": 85,
+      "v2_analysis": {
+        "complexity_analysis": {
+          "overall_score": 62.954513126700505,
+          "files_analyzed": 9,
+          "file_scores": [
+            40.0,
+            33.05555555555556,
+            84.19354838709677,
+            84.01960784313725,
+            37.11538461538461,
+            81.875,
+            85.0,
+            54.45652173913044,
+            66.875
+          ],
+          "detailed_analyses": [
+            {
+              "success": true,
+              "filename": "root/postcss.config.js",
+              "language": "javascript",
+              "cyclomatic_complexity": 1,
+              "function_count": 0,
+              "class_count": 0,
+              "branching_factor": 0,
+              "loop_count": 0,
+              "import_count": 0,
+              "total_lines": 6,
+              "repetitive_patterns": 0.0,
+              "complexity_per_function": 1.0
+            },
+            {
+              "success": true,
+              "filename": "root/tailwind.config.ts",
+              "language": "typescript",
+              "cyclomatic_complexity": 1,
+              "function_count": 0,
+              "class_count": 0,
+              "branching_factor": 0,
+              "loop_count": 0,
+              "import_count": 2,
+              "total_lines": 90,
+              "repetitive_patterns": 0.2777777777777778,
+              "complexity_per_function": 1.0
+            },
+            {
+              "success": true,
+              "filename": "root/test-ffmpeg.js",
+              "language": "javascript",
+              "cyclomatic_complexity": 4,
+              "function_count": 1,
+              "class_count": 0,
+              "branching_factor": 0,
+              "loop_count": 0,
+              "import_count": 2,
+              "total_lines": 31,
+              "repetitive_patterns": 0.032258064516129004,
+              "complexity_per_function": 4.0
+            },
+            {
+              "success": true,
+              "filename": "root/test-mongodb-connection.js",
+              "language": "javascript",
+              "cyclomatic_complexity": 8,
+              "function_count": 1,
+              "class_count": 0,
+              "branching_factor": 4,
+              "loop_count": 0,
+              "import_count": 2,
+              "total_lines": 51,
+              "repetitive_patterns": 0.039215686274509776,
+              "complexity_per_function": 8.0
+            },
+            {
+              "success": true,
+              "filename": "root/vite.config.server.ts",
+              "language": "typescript",
+              "cyclomatic_complexity": 1,
+              "function_count": 0,
+              "class_count": 0,
+              "branching_factor": 0,
+              "loop_count": 0,
+              "import_count": 2,
+              "total_lines": 52,
+              "repetitive_patterns": 0.11538461538461542,
+              "complexity_per_function": 1.0
+            },
+            {
+              "success": true,
+              "filename": "root/vite.config.ts",
+              "language": "typescript",
+              "cyclomatic_complexity": 2,
+              "function_count": 1,
+              "class_count": 0,
+              "branching_factor": 0,
+              "loop_count": 0,
+              "import_count": 4,
+              "total_lines": 32,
+              "repetitive_patterns": 0.125,
+              "complexity_per_function": 2.0
+            },
+            {
+              "success": true,
+              "filename": "backend/preprocess.py",
+              "language": "python",
+              "cyclomatic_complexity": 8,
+              "function_count": 2,
+              "class_count": 0,
+              "branching_factor": 3,
+              "loop_count": 2,
+              "import_count": 4,
+              "max_depth": 1,
+              "total_lines": 29,
+              "comment_lines": 0,
+              "repetitive_patterns": 0.0,
+              "complexity_per_function": 4.0,
+              "code_to_comment_ratio": 1.0
+            },
+            {
+              "success": true,
+              "filename": "server/index.ts",
+              "language": "typescript",
+              "cyclomatic_complexity": 4,
+              "function_count": 3,
+              "class_count": 0,
+              "branching_factor": 0,
+              "loop_count": 0,
+              "import_count": 12,
+              "total_lines": 46,
+              "repetitive_patterns": 0.021739130434782594,
+              "complexity_per_function": 1.3333333333333333
+            },
+            {
+              "success": true,
+              "filename": "server/node-build.ts",
+              "language": "typescript",
+              "cyclomatic_complexity": 6,
+              "function_count": 4,
+              "class_count": 0,
+              "branching_factor": 1,
+              "loop_count": 0,
+              "import_count": 3,
+              "total_lines": 32,
+              "repetitive_patterns": 0.125,
+              "complexity_per_function": 1.5
+            }
+          ],
+          "analysis": "Analyzed 9 files successfully"
+        },
+        "timing_analysis": {
+          "regularity_score": 10.0,
+          "regularity_ratio": 2.2350509354127404,
+          "std_dev_hours": 1086.0583452331896,
+          "mean_interval_hours": 485.9210714285714,
+          "commit_count": 8,
+          "analysis": "Natural timing variation - human-like"
+        },
+        "files_discovered": 9
+      },
+      "basic_info": {
+        "stars": 0,
+        "forks": 0,
+        "language": "TypeScript",
+        "description": "Fusion API for audio-video deepfake detection using FastAPI"
+      },
+      "repo_metadata": {
+        "full_name": "Srie06/hybrid-deepfake-detection",
+        "name": "hybrid-deepfake-detection",
+        "stars": 0,
+        "forks": 0,
+        "language": "TypeScript",
+        "size": 33574,
+        "updated_at": "2025-12-10T06:41:23Z",
+        "created_at": "2025-07-21T13:13:43Z",
+        "archived": false,
+        "fork": false,
+        "description": "Fusion API for audio-video deepfake detection using FastAPI",
+        "topics": []
+      }
+    },
+    {
+      "success": true,
+      "repository": "Srie06/portfolio",
+      "overall_score": 66.8,
+      "quality_score": 84.0,
+      "activity_score": 45,
+      "authenticity_score": 70,
+      "v2_analysis": {
+        "complexity_analysis": {
+          "overall_score": 83.98989898989899,
+          "files_analyzed": 3,
+          "file_scores": [
+            85.0,
+            81.96969696969697,
+            85.0
+          ],
+          "detailed_analyses": [
+            {
+              "success": true,
+              "filename": "lib/utils.ts",
+              "language": "typescript",
+              "cyclomatic_complexity": 2,
+              "function_count": 1,
+              "class_count": 0,
+              "branching_factor": 0,
+              "loop_count": 0,
+              "import_count": 2,
+              "total_lines": 5,
+              "repetitive_patterns": 0.0,
+              "complexity_per_function": 2.0
+            },
+            {
+              "success": true,
+              "filename": "app/layout.tsx",
+              "language": "typescript",
+              "cyclomatic_complexity": 2,
+              "function_count": 1,
+              "class_count": 0,
+              "branching_factor": 0,
+              "loop_count": 0,
+              "import_count": 4,
+              "total_lines": 33,
+              "repetitive_patterns": 0.12121212121212122,
+              "complexity_per_function": 2.0
+            },
+            {
+              "success": true,
+              "filename": "app/page.tsx",
+              "language": "typescript",
+              "cyclomatic_complexity": 2,
+              "function_count": 1,
+              "class_count": 0,
+              "branching_factor": 0,
+              "loop_count": 0,
+              "import_count": 10,
+              "total_lines": 29,
+              "repetitive_patterns": 0.0,
+              "complexity_per_function": 2.0
+            }
+          ],
+          "analysis": "Analyzed 3 files successfully"
+        },
+        "timing_analysis": {
+          "regularity_score": 0.0,
+          "commit_count": 3,
+          "analysis": "Insufficient commits for timing analysis"
+        },
+        "files_discovered": 3
+      },
+      "basic_info": {
+        "stars": 0,
+        "forks": 0,
+        "language": "TypeScript",
+        "description": null
+      },
+      "repo_metadata": {
+        "full_name": "Srie06/portfolio",
+        "name": "portfolio",
+        "stars": 0,
+        "forks": 0,
+        "language": "TypeScript",
+        "size": 6029,
+        "updated_at": "2025-10-05T14:34:40Z",
+        "created_at": "2025-10-05T09:33:38Z",
+        "archived": false,
+        "fork": false,
+        "description": null,
+        "topics": []
+      }
+    }
+  ],
+  "failed_analyses": [
+    {
+      "repository": "Srie06/BroskiesHub",
+      "error": "'NoneType' object has no attribute 'get'",
+      "repo_metadata": {
+        "full_name": "Srie06/BroskiesHub",
+        "name": "BroskiesHub",
+        "stars": 0,
+        "forks": 0,
+        "language": null,
+        "size": 0,
+        "updated_at": "2025-12-17T17:31:39Z",
+        "created_at": "2025-12-17T17:31:35Z",
+        "archived": false,
+        "fork": false,
+        "description": null,
+        "topics": []
+      }
+    },
+    {
+      "repository": "Srie06/smart-glass-for-blind-individual",
+      "error": "'NoneType' object has no attribute 'get'",
+      "repo_metadata": {
+        "full_name": "Srie06/smart-glass-for-blind-individual",
+        "name": "smart-glass-for-blind-individual",
+        "stars": 0,
+        "forks": 0,
+        "language": null,
+        "size": 4009,
+        "updated_at": "2025-10-24T04:39:59Z",
+        "created_at": "2024-07-21T05:52:34Z",
+        "archived": false,
+        "fork": false,
+        "description": "AI powered smart glass using deep learning for blind individuals which helps them to interact with mute people.",
+        "topics": []
+      }
+    },
+    {
+      "repository": "Srie06/student_distraction_detector",
+      "error": "'NoneType' object has no attribute 'get'",
+      "repo_metadata": {
+        "full_name": "Srie06/student_distraction_detector",
+        "name": "student_distraction_detector",
+        "stars": 0,
+        "forks": 0,
+        "language": null,
+        "size": 2,
+        "updated_at": "2025-06-12T09:54:56Z",
+        "created_at": "2025-06-12T09:54:52Z",
+        "archived": false,
+        "fork": false,
+        "description": "This project is a real-time eye tracking system built using MediaPipe and OpenCV. It captures webcam input, detects facial landmarks with high accuracy, and isolates eye regions to monitor gaze direction and eye movement. The application can be used for attention tracking, human-computer interaction, and accessibility tools.",
+        "topics": []
+      }
+    }
+  ],
+  "all_repositories": [
+    {
+      "full_name": "Srie06/BroskiesHub",
+      "name": "BroskiesHub",
+      "stars": 0,
+      "forks": 0,
+      "language": null,
+      "size": 0,
+      "updated_at": "2025-12-17T17:31:39Z",
+      "created_at": "2025-12-17T17:31:35Z",
+      "archived": false,
+      "fork": false,
+      "description": null,
+      "topics": []
+    },
+    {
+      "full_name": "Srie06/HandcraftedHub",
+      "name": "HandcraftedHub",
+      "stars": 0,
+      "forks": 0,
+      "language": "TypeScript",
+      "size": 422,
+      "updated_at": "2025-12-13T10:06:20Z",
+      "created_at": "2025-11-26T07:36:51Z",
+      "archived": false,
+      "fork": false,
+      "description": "A marketplace for handcrafted items connecting artisan sellers with buyers",
+      "topics": []
+    },
+    {
+      "full_name": "Srie06/hybrid-deepfake-detection",
+      "name": "hybrid-deepfake-detection",
+      "stars": 0,
+      "forks": 0,
+      "language": "TypeScript",
+      "size": 33574,
+      "updated_at": "2025-12-10T06:41:23Z",
+      "created_at": "2025-07-21T13:13:43Z",
+      "archived": false,
+      "fork": false,
+      "description": "Fusion API for audio-video deepfake detection using FastAPI",
+      "topics": []
+    },
+    {
+      "full_name": "Srie06/smart-glass-for-blind-individual",
+      "name": "smart-glass-for-blind-individual",
+      "stars": 0,
+      "forks": 0,
+      "language": null,
+      "size": 4009,
+      "updated_at": "2025-10-24T04:39:59Z",
+      "created_at": "2024-07-21T05:52:34Z",
+      "archived": false,
+      "fork": false,
+      "description": "AI powered smart glass using deep learning for blind individuals which helps them to interact with mute people.",
+      "topics": []
+    },
+    {
+      "full_name": "Srie06/portfolio",
+      "name": "portfolio",
+      "stars": 0,
+      "forks": 0,
+      "language": "TypeScript",
+      "size": 6029,
+      "updated_at": "2025-10-05T14:34:40Z",
+      "created_at": "2025-10-05T09:33:38Z",
+      "archived": false,
+      "fork": false,
+      "description": null,
+      "topics": []
+    },
+    {
+      "full_name": "Srie06/student_distraction_detector",
+      "name": "student_distraction_detector",
+      "stars": 0,
+      "forks": 0,
+      "language": null,
+      "size": 2,
+      "updated_at": "2025-06-12T09:54:56Z",
+      "created_at": "2025-06-12T09:54:52Z",
+      "archived": false,
+      "fork": false,
+      "description": "This project is a real-time eye tracking system built using MediaPipe and OpenCV. It captures webcam input, detects facial landmarks with high accuracy, and isolates eye regions to monitor gaze direction and eye movement. The application can be used for attention tracking, human-computer interaction, and accessibility tools.",
+      "topics": []
+    }
+  ],
+  "processing_time": 19.69294548034668
+}
